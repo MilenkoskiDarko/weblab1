@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <form method="post"
+    th:action="${dish == null} ? @{/dishes/add}
+    : @{/dishes/edit/{id} (id = ${dish.id})}">
+        <label>dishID:</label>
+        <input type="text" name="dishId"
+               th:value="${dish?.dishId}">
+        <br>
+
+        <label>name dish:</label>
+        <input type="text" name="name"
+               th:value="${dish?.name}">
+        <br>
+
+        <label>cuisine:</label>
+        <input type="text" name="cuisine"
+               th:value="${dish?.cuisine}">
+        <br>
+
+        <label>preparationTime:</label>
+        <input type="number" name="preparationTime"
+               th:value="${dish?.preparationTime}">
+        <br>
+
+        <input type="submit" value="Submit">
+        <br>
+    </form>
+</body>
+</html>
